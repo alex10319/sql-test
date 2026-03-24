@@ -1,0 +1,35 @@
+1. El Escenario (Schema)
+
+Imagina una base de datos de e-commerce con tres tablas:
+
+users: id, name, email, created_at, country_id
+
+orders: id, user_id, order_date, total_amount, status (con miles de registros)
+
+order_items: id, order_id, product_id, quantity, price_unit
+
+
+--- TAREAS
+
+1. Básica con Filtro: Obtener todos los usuarios de 'Argentina' (country_id = 1) que se registraron en el último mes.
+
+2. Agregación Simple: Obtener el total de ventas (total_amount) por cada usuario, pero solo de aquellos que hayan gastado más de 10,000 en total.
+
+3. Subconsulta vs Join: Obtener los nombres de los usuarios que nunca han realizado un pedido. (Pedir al candidato que compare NOT IN vs NOT EXISTS o LEFT JOIN).
+
+4. Optimización de Búsqueda: Tienes una consulta que busca usuarios por email: SELECT * FROM users WHERE email LIKE '%@gmail.com'. Explica por qué es lenta y cómo mejorarla (o si es posible usar un índice).
+
+5. Top N por Grupo: Obtener el último pedido (el más reciente) de cada usuario.
+
+6. Reporte Complejo: Calcular el promedio de gasto por pedido para cada país en el año 2025.
+
+7. *Optimización de "Select ": Se tiene la consulta SELECT * FROM order_items oi JOIN orders o ON oi.order_id = o.id. Cámbiala para que sea eficiente y solo traiga el nombre del producto y la fecha de la orden.
+
+8. Uso de Índices (Teórico/Práctico): Dada la tabla orders con 1 millón de filas, la consulta SELECT * FROM orders WHERE order_date = '2026-01-01' tarda 5 segundos. ¿Qué índice crearías?
+
+9. Borrado Lógico/Masivo: Necesitas marcar como 'Inactivos' a todos los usuarios que no han comprado nada en los últimos 2 años. Escribe el UPDATE optimizado.
+
+10. Evitar el "N+1" en SQL: Supongamos que necesitas el detalle de cada orden junto con el nombre del usuario. Escribe una sola consulta que evite tener que consultar la tabla users por cada fila de orders.
+
+
+--- AQUÍ TUS RESPUESTAS:
